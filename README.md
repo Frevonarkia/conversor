@@ -4,7 +4,7 @@ Fiz este aplicativo pra juntar várias imagens em um único PDF no Linux. Ele te
 
 ## Como instalar no Debian ou Ubuntu
 
-O instalador `.deb` ainda não está disponível em [Releases](https://github.com/Frevonarkia/conversor/releases). Por enquanto, você pode [gerar o pacote a partir do código](#como-gerar-o-pacote-deb).
+Abra a [pré-release Conversor PDF 1.0.0](https://github.com/Frevonarkia/conversor/releases/tag/V1.0.0) e baixe `conversor-pdf_1.0.0_all.deb` na seção **Assets**. Essa é a primeira versão disponível pra teste. Você também pode [gerar o pacote a partir do código](#como-gerar-o-pacote-deb).
 
 Com o `.deb` em mãos, abra um terminal na pasta onde salvou o arquivo e rode:
 
