@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Conversor PDF
+Comment=Converta imagens em um arquivo PDF
+Exec=conversor-pdf
+Icon=conversor-pdf
+Terminal=false
+Categories=Graphics;Utility;
+Keywords=PDF;Imagens;Converter;

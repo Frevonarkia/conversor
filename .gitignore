@@ -1,4 +1,11 @@
 venv/
+.venv/
+__pycache__/
+*.pyc
+.pacote/
+releases/
 build/
 dist/
 *.spec
+.idea/
+.vscode/
