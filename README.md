@@ -20,7 +20,13 @@ O `./` indica que o arquivo está na pasta atual. O APT instala as dependências
 2. Use **Subir** e **Descer** pra ajustar a ordem das páginas. **Remover** tira da lista as imagens selecionadas, e **Limpar** esvazia a lista. Os arquivos originais continuam no disco.
 3. Clique em **Gerar PDF**, escolha onde salvar e confirme.
 
-O app aceita PNG, JPG, JPEG, BMP, WebP, TIFF e GIF. Ele respeita a orientação registrada nas fotos e coloca fundo branco nas áreas transparentes. Em arquivos com vários quadros ou páginas, como GIFs animados e TIFFs multipágina, só o primeiro entra no PDF. O app cria PDFs a partir de imagens. A edição de PDFs existentes fica fora desta versão.
+O app aceita PNG, JPG, JPEG, BMP, WebP, TIFF e GIF. Ele respeita a orientação registrada nas fotos e coloca fundo branco nas áreas transparentes.
+
+## Limitações desta versão
+
+- O app cria PDFs a partir de imagens. A edição de PDFs existentes é uma possibilidade pra uma versão futura.
+- Em GIFs animados e TIFFs com várias páginas, só o primeiro quadro ou página entra no PDF.
+- O instalador `.deb` é voltado pra Debian, Ubuntu e sistemas compatíveis com as dependências do pacote. A versão atual é para Linux.
 
 ## Como gerar o pacote .deb
 
