@@ -1,88 +1,82 @@
 # Conversor PDF
 
-Aplicativo desktop para Linux que reúne imagens em um único PDF, com interface gráfica em português.
+Fiz este aplicativo pra juntar várias imagens em um único PDF no Linux. Ele tem interface em português e abre pelo menu de aplicativos depois de instalado.
 
-## Funcionalidades
+## Como instalar no Debian ou Ubuntu
 
-- Adicionar e remover imagens.
-- Reorganizar a ordem das páginas com os botões **Subir** e **Descer**.
-- Converter PNG, JPG, JPEG, BMP, WebP, TIFF e GIF (primeiro quadro de imagens animadas).
-- Preservar orientação EXIF e aplicar fundo branco a imagens transparentes.
-- Salvar um PDF multipágina no local escolhido.
+O instalador `.deb` ainda não está disponível em [Releases](https://github.com/Frevonarkia/conversor/releases). Por enquanto, você pode [gerar o pacote a partir do código](#como-gerar-o-pacote-deb).
 
-## Instalação no Debian / Ubuntu
-
-Se houver um pacote `.deb` publicado em [Releases](https://github.com/Frevonarkia/conversor/releases), baixe-o e abra no instalador gráfico de pacotes ou instale pelo terminal:
+Com o `.deb` em mãos, abra um terminal na pasta onde salvou o arquivo e rode:
 
 ```bash
 sudo apt install ./conversor-pdf_1.0.0_all.deb
 ```
 
-O instalador registra **Conversor PDF** no menu de aplicativos. O usuário final não precisa criar um ambiente virtual: Python, Tkinter e Pillow são dependências gerenciadas pelo sistema.
+O `./` indica que o arquivo está na pasta atual. O APT instala as dependências que estiverem faltando. Depois, procure **Conversor PDF** no menu de aplicativos. Pra usar a versão instalada, basta abrir o app pelo menu. O ambiente virtual é usado no desenvolvimento.
 
-> O pacote precisa ser criado e testado antes de ser publicado em Releases. O arquivo `.deb` não está automaticamente disponível no GitHub.
+## Como usar
 
-## Desenvolvimento no Linux
+1. Clique em **Adicionar imagens** e escolha os arquivos.
+2. Use **Subir** e **Descer** pra ajustar a ordem das páginas. **Remover** tira da lista as imagens selecionadas, e **Limpar** esvazia a lista. Os arquivos originais continuam no disco.
+3. Clique em **Gerar PDF**, escolha onde salvar e confirme.
+
+O app aceita PNG, JPG, JPEG, BMP, WebP, TIFF e GIF. Ele respeita a orientação registrada nas fotos e coloca fundo branco nas áreas transparentes. Em arquivos com vários quadros ou páginas, como GIFs animados e TIFFs multipágina, só o primeiro entra no PDF. O app cria PDFs a partir de imagens. A edição de PDFs existentes fica fora desta versão.
+
+## Como gerar o pacote .deb
+
+No Debian ou Ubuntu, baixe o código pelo botão **Code → Download ZIP** do GitHub e extraia o arquivo. Abra um terminal na pasta extraída, onde está este README, e rode:
+
+```bash
+bash packaging/criar-deb.sh
+```
+
+O script usa o `dpkg-deb` pra criar `releases/conversor-pdf_1.0.0_all.deb`. Pra instalar o pacote a partir da pasta do projeto, rode:
+
+```bash
+sudo apt install ./releases/conversor-pdf_1.0.0_all.deb
+```
+
+Pra desinstalar o app, use `sudo apt remove conversor-pdf`.
+
+## Como rodar pelo código
+
+Pra mexer no projeto e abrir a janela sem gerar um pacote novo a cada mudança, instale o Python, o Tkinter e o suporte a ambientes virtuais:
 
 ```bash
 sudo apt install python3 python3-tk python3-venv
+```
+
+Na pasta do projeto, crie e ative o ambiente virtual. Em seguida, instale as dependências e abra o app:
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python app/gui.py
 ```
 
-O `venv` é utilizado somente para desenvolver e testar a versão a partir do código-fonte. Não é necessário para abrir a versão instalada via `.deb`.
+O Pillow, declarado em `requirements.txt`, é a biblioteca que o app usa pra ler as imagens e gerar o PDF.
 
-## Executar o teste
+### Como rodar o teste
 
-Na raiz do projeto, com o ambiente virtual ativado:
+Com o ambiente virtual ativo e o terminal na pasta do projeto, rode:
 
 ```bash
 python -m pip install -r requirements-test.txt
 python tests/test_pdf_engine.py
 ```
 
-O teste cria imagens em uma pasta temporária e usa o PyMuPDF para conferir o número de páginas do PDF gerado.
+O teste cria duas imagens temporárias, gera um PDF e usa o PyMuPDF pra conferir se ele tem duas páginas.
 
-## Criar o pacote Debian
+## Onde fica cada parte
 
-Em uma máquina Debian/Ubuntu com `dpkg-deb` instalado:
-
-```bash
-bash packaging/criar-deb.sh
-```
-
-O script cria `releases/conversor-pdf_1.0.0_all.deb`, pronto para instalação e **testes**. Para testar:
-
-```bash
-sudo apt install ./releases/conversor-pdf_1.0.0_all.deb
-```
-
-Para desinstalar:
-
-```bash
-sudo apt remove conversor-pdf
-```
-
-## Estrutura
-
-```text
-app/gui.py                  # Interface Tkinter
-app/pdf_engine.py           # Conversão de imagens
-assets/conversor-pdf.svg    # Ícone do aplicativo
-packaging/criar-deb.sh      # Montagem do instalador .deb
-packaging/conversor-pdf     # Comando de inicialização
-packaging/conversor-pdf.desktop  # Atalho do menu GNOME
-requirements.txt            # Dependência para desenvolvimento
-```
-
-## Limitações
-
-- Esta versão gera um PDF a partir de imagens. Não edita PDFs existentes.
-- GIFs e TIFFs multipágina usam somente o primeiro quadro/página de cada arquivo de entrada.
-- Pacote `.deb` destinado a distribuições compatíveis com os nomes das dependências Debian; não é um instalador Windows.
-
-## Autoria
+| Caminho | O que tem ali |
+| --- | --- |
+| `app/gui.py` | A janela, os botões e a lista de imagens. |
+| `app/pdf_engine.py` | A conversão das imagens em PDF. |
+| `assets/` | O ícone do aplicativo. |
+| `packaging/` | O script que monta o `.deb`, o lançador e o atalho do menu. |
+| `tests/` | O teste de conversão. |
+| `releases/` | A pasta criada pelo script pra guardar o `.deb` local. |
 
 Projeto de [Frevonarkia](https://github.com/Frevonarkia).
